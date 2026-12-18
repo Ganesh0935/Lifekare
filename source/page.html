@@ -55,10 +55,23 @@
   <div class="package-grid" id="packageGrid"></div>
 </section>
 
-<section class="section" id="booking"><div class="report-box"><div><span class="eyebrow">PLAN YOUR VISIT</span><h2>Book by phone</h2><p id="selected" aria-live="polite"></p><p>Call for a lab visit, home collection or report pickup. The lab confirms your time by phone. Do not send personal health information by email or WhatsApp.</p></div><a class="btn primary" href="tel:+91%%phone%%">Call %%phone%%</a></div></section><section class="section" id="about">
-  <div class="about-grid"><div><span class="eyebrow">ABOUT OUR LAB</span><h2>%%name%% %%subtitle%%</h2><p>We aim to make diagnostic testing easier for people in and around %%town%%. Use this website to explore test information, request appointments and contact the laboratory.</p><p><strong>Important:</strong> Test prices, test availability, sample preparation, report turnaround times and home collection coverage must be confirmed directly with the laboratory.</p></div><div class="about-note"><span class="big-plus">✚</span><h3>Care starts with clarity.</h3><p>For urgent medical concerns, contact a qualified healthcare professional or emergency service.</p></div></div>
-</section>
-
+<section class="section" id="booking">
+<div class="visit"><span class="eyebrow">LAB VISIT · IST</span><h2>Book a test slot</h2>
+<p id="selected" aria-live="polite"></p>
+<form id="reserve">
+<label>1 · Choose a test or package<select id="pick"><option value="">Select a test</option></select></label>
+<div id="picks"></div><p id="availability" role="status"></p>
+<div class="form-grid"><label>2 · Visit date<select id="date" required></select></label><label>3 · Time in India<select id="time" required></select></label></div>
+<p id="paymode"></p>
+<label class="agree"><input id="consent" type="checkbox" required> I agree to the lab storing my selection, time, reference and payment status for this visit. I will save my private reference.</label>
+<button class="btn primary" id="confirmSlot" disabled>Reserve slot</button>
+</form>
+<div id="ticket" role="status" hidden></div>
+<details><summary>Check booking or payment</summary><form id="check"><label>Private reference<input id="ref" required maxlength="24" autocomplete="off"></label><button class="small-btn">Check status</button></form></details>
+<p id="visitError" role="alert"></p>
+<p>Call to cancel, change a booking, ask about data deletion or arrange home collection. Keep medical details off WhatsApp.</p>
+<a class="small-btn" href="tel:+91%%phone%%">Call %%phone%%</a>
+</div></section>
 <section class="section contact-section" id="contact">
   <div class="section-heading"><div><span class="eyebrow">GET IN TOUCH</span><h2>Contact %%name%%</h2><p>Call, email or visit the laboratory.</p></div></div>
   <div class="contact-grid">
