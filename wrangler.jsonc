@@ -1,1 +1,13 @@
-
+{
+  "name": "lifekare",
+  "main": "public/_worker.js",
+  "compatibility_date": "2026-12-16",
+  "workers_dev": true,
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "lifekare-catalogue",
+      "database_id": "c77978cf-0bae-477e-9b88-c12b359c3850"
+    }
+  ]
+}
