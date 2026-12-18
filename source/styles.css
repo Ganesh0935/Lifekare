@@ -31,3 +31,25 @@ body{overflow-wrap:anywhere}.brand small{text-transform:uppercase}nav{align-item
 .slotNotice{margin:18px 0 6px}
 .visit select:disabled{opacity:1;background:#f1f5f6;color:#526673}
 @media(max-width:580px){.callBooking .btn{width:100%;padding:12px 4px;font-size:15px}.callBooking{padding:14px}}
+#date{display:flex;align-items:center;justify-content:space-between;background:white;color:var(--ink);width:100%;border:1px solid #b8d0d5;border-radius:9px;padding:12px;font-weight:500}
+#date:after{content:'▾';color:var(--teal)}
+.visit dialog{margin:auto;width:min(460px,94vw);max-width:94vw;max-height:90vh;overflow:auto;color:var(--navy);border:none;border-radius:22px;padding:clamp(16px,4vw,26px);box-shadow:0 24px 74px #09293745}
+.visit dialog::backdrop{background:#0d2d42a6}
+body:has(dialog[open]){overflow:hidden}
+.calhead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.calhead h3{font-size:21px;margin:0}
+.calhead button{background:var(--mint);border:none;font-size:26px;color:var(--teal);border-radius:50%;width:44px}
+#days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#days strong{grid-column:1/-1}
+#days button{margin:0;padding:12px 3px;border:1px solid var(--line);color:var(--ink);background:#f6f9fc;border-radius:12px;font-size:15px}
+#days small{display:block;color:#526878;margin-top:4px}
+#days button.hasTime{background:var(--mint);border-color:#9ad6ce}
+#days button:is(:hover,[aria-pressed=true]){background:#076f77;color:white}
+#days button:is(:hover,[aria-pressed=true]) small{color:white}
+#enquiry{border-top:1px solid var(--line);padding-top:18px;margin-top:18px}
+#enquiry h3{margin:0}
+#enquiry textarea,#draft{display:block;font:inherit;width:100%;margin-top:8px;font-weight:400}
+#requestError{color:#9d2511}
+#openChat{background:#09694c}
+#preview .btn{width:100%;margin:5px 0}
+.visit [hidden]{display:none!important}

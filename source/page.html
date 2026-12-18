@@ -63,15 +63,48 @@
 <form id="reserve">
 <label>1 · Choose a test or package<select id="pick"><option value="">Select a test</option></select></label>
 <div id="picks"></div><div class="slotNotice"><p id="availability" role="status"></p><button class="small-btn" id="reloadSlots" type="button">Refresh slots</button></div>
-<div class="form-grid"><label>2 · Visit date<select id="date" required></select></label><label>3 · Time in India<select id="time" required></select></label></div>
+<div class="form-grid">
+<label>2 · Visit date<button id="date" type="button" aria-haspopup="dialog" aria-controls="calendar">Choose date</button></label>
+<label id="slotLabel">3 · Available time (IST)<select id="time" required></select></label>
+</div>
+<div id="online">
 <p id="paymode"></p>
 <label class="agree"><input id="consent" type="checkbox" required> I agree to the lab storing my selection, time, reference and payment status for this visit. I will save my private reference.</label>
 <button class="btn primary" id="confirmSlot" disabled>Reserve slot</button>
+</div>
 </form>
+<dialog id="calendar" aria-labelledby="calTitle">
+<div class="calhead"><h3 id="calTitle">Choose a visit date</h3><button type="button" id="closeCal" aria-label="Close">×</button></div>
+<p id="range"></p><div id="days"></div>
+<p>Request only means the lab must confirm your time.</p>
+</dialog>
+<form id="enquiry" autocomplete="off">
+<h3>Request a booking on WhatsApp</h3>
+<p>Choose tests and a date above. Reception will confirm the time and price. This request does not reserve a slot.</p>
+<div class="form-grid">
+<label>Preferred time (IST)<input type="time" id="wanted" required></label>
+<label>Visit type<select id="visitType"><option value="Lab visit">Lab visit</option><option value="Home collection">Home collection</option></select></label>
+<label>Patient name<input id="patient" required maxlength="80" pattern=".*[^ ].*"></label>
+<label>Mobile number<input id="mobile" type="tel" inputmode="numeric" required maxlength="10" pattern="[6-9][0-9]{9}" placeholder="10 digits"></label>
+</div>
+<label>Address (required for home collection)<textarea id="address" maxlength="220" rows="2"></textarea></label>
+<button class="btn primary" id="review">Review WhatsApp request</button>
+<a class="small-btn" href="tel:+91%%phone%%">Call %%phone%%</a>
+<p role="alert" id="requestError"></p>
+</form>
+<dialog id="preview" aria-labelledby="previewTitle">
+<div class="calhead"><h3 id="previewTitle">Review your request</h3><button id="editRequest" aria-label="Close">×</button></div>
+<textarea id="draft" rows="10" readonly aria-label="Message"></textarea>
+<p>Only share details you have permission to send. Copy the message, open the lab chat, paste and tap Send. Clear the clipboard afterwards. Never send reports, passwords or OTPs.</p>
+<button class="btn primary" id="copyRequest">1 · Copy request</button>
+<a class="btn primary" id="openChat" target="_blank" rel="noopener noreferrer" href="https://wa.me/91%%whatsapp%%">2 · WhatsApp %%whatsapp%% ↗</a>
+<p role="status" id="copied"></p>
+<a href="tel:+91%%phone%%" class="small-btn">Call %%phone%%</a>
+</dialog>
 <div id="ticket" role="status" hidden></div>
 <details><summary>Check booking or payment</summary><form id="check"><label>Private reference<input id="ref" required maxlength="24" autocomplete="off"></label><button class="small-btn">Check status</button></form></details>
 <p id="visitError" role="alert"></p>
-<p>Call to cancel, change a booking, ask about data deletion or arrange home collection. Keep medical details off WhatsApp.</p>
+<p>Call to cancel, change a booking, ask about data deletion or arrange home collection. Do not send medical reports via WhatsApp.</p>
 <a class="small-btn" href="tel:+91%%phone%%">Call %%phone%%</a>
 </div></section>
 <section class="section contact-section" id="contact">
