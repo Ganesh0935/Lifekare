@@ -5,8 +5,8 @@
 <div class="bar"><a href="#diary">Appointments</a><a href="#contact">Contact & hours</a><a href="#catalog">Tests & packages</a><a href="/index-export" download="index.html">Download public page ↓</a></div>
 </main><section class="panel" id="diary">
 <span class="eyebrow">RECEPTION · INDIA TIME</span><h2>Appointments</h2>
-<p>Each published time accepts one lab visit. Patients identify themselves by private reference. No phone numbers are collected. Publish times only during staffed hours.</p>
-<form id="publish"><div class="form-grid"><label>View date<input id="day" type="date" required></label><label>New time (IST)<input id="hour" type="time" required></label></div>
+<p>Each published time accepts one lab visit. Patients identify themselves by private reference. No phone numbers are collected. Publish staffed times more than 15 minutes ahead and within 60 days. Only dates with open times appear on the public form.</p>
+<p id="rateHelp" hidden>No tests are bookable yet. Open <a href="#catalog">Tests & packages</a>, edit a verified price, select Listed at confirmed price and save.</p><form id="publish"><div class="form-grid"><label>View date<input id="day" type="date" required></label><label>New time (IST)<input id="hour" type="time" required></label></div>
 <button class="btn primary">Publish slot</button> <button class="small-btn" id="refresh" type="button">Refresh day</button></form>
 <p id="diaryMsg" role="status"></p><div id="visits"></div>
 <details><summary>Retention</summary><p>Follow your approved retention policy. Remove visit records older than 90 days only after reconciling payments and meeting statutory record obligations.</p><button class="small-btn" id="erase">Delete visits older than 90 days</button></details>
@@ -37,6 +37,7 @@ for(const [k,label] of Object.entries(fields)){
  l.append(a);$('fields').append(l)
 }
 function draw(){
+ $('rateHelp').hidden=data.items.some(i=>i.status==='listed')
  const q=$('query').value.trim().toLowerCase()
  $('categories').replaceChildren(...[...new Set(data.items.map(i=>i.category))].map(v=>new Option(v,v)))
  $('list').replaceChildren()

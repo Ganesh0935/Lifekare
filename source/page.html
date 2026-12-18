@@ -57,10 +57,12 @@
 
 <section class="section" id="booking">
 <div class="visit"><span class="eyebrow">LAB VISIT · IST</span><h2>Book a test slot</h2>
+<div class="callBooking"><div><strong>Prefer to book by phone?</strong><br><span>Confirm the test, price and time with reception.</span></div>
+<a class="btn primary" id="callBooking" href="tel:+91%%phone%%"><span>Call to book</span> · %%phone%%</a></div>
 <p id="selected" aria-live="polite"></p>
 <form id="reserve">
 <label>1 · Choose a test or package<select id="pick"><option value="">Select a test</option></select></label>
-<div id="picks"></div><p id="availability" role="status"></p>
+<div id="picks"></div><div class="slotNotice"><p id="availability" role="status"></p><button class="small-btn" id="reloadSlots" type="button">Refresh slots</button></div>
 <div class="form-grid"><label>2 · Visit date<select id="date" required></select></label><label>3 · Time in India<select id="time" required></select></label></div>
 <p id="paymode"></p>
 <label class="agree"><input id="consent" type="checkbox" required> I agree to the lab storing my selection, time, reference and payment status for this visit. I will save my private reference.</label>

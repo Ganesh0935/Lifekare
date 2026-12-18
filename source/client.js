@@ -6,6 +6,7 @@ let telugu=false
 const t=(a,b)=>telugu?b:a
 const words={'Home':'హోమ్','Tests & Prices':'పరీక్షలు, ధరలు','Packages':'ప్యాకేజీలు','Book Test':'బుకింగ్','Contact':'సంప్రదించండి','Plan a visit':'సందర్శన','Explore Tests':'పరీక్షలు చూడండి','Popular tests & prices':'పరీక్షలు, ధరలు','Checkup packages':'ఆరోగ్య ప్యాకేజీలు','Book by phone':'ఫోన్ ద్వారా బుక్ చేయండి','All categories':'అన్ని రకాలు','Working hours':'పని సమయాలు','Call us':'ఫోన్ చేయండి','Address':'చిరునామా','Choose tests':'పరీక్షలు ఎంచుకోండి','Find directions →':'దారి చూపండి →','Accurate testing.':'ఖచ్చితమైన పరీక్షలు.','Trusted results.':'నమ్మకమైన ఫలితాలు.','Visit our lab':'మా ల్యాబ్','Home collection':'ఇంటి వద్ద సేకరణ','Request a home visit':'ఇంటికి రావాలని కోరండి','Prices marked sample are estimates. Confirm rates and preparation before visiting.':'నమూనా ధరలు అంచనాలు మాత్రమే. ధరలు, సూచనల కోసం ముందుగా ఫోన్ చేయండి.','Book diagnostic tests at our laboratory or request convenient home sample collection in our service area.':'ల్యాబ్‌లో పరీక్షలు లేదా ఇంటి వద్ద నమూనా సేకరణ కోసం ఫోన్ చేయండి.','Call for a lab visit, home collection or report pickup. The lab confirms your time by phone. Do not send personal health information by email or WhatsApp.':'ల్యాబ్ సందర్శన, ఇంటి వద్ద నమూనా సేకరణ, రిపోర్టుల కోసం ఫోన్ చేయండి. వైద్య వివరాలు వాట్సాప్ లేదా ఈమెయిల్‌లో పంపవద్దు.'}
 Object.assign(words,{'Book a test slot':'పరీక్షకు సమయం బుక్ చేయండి','1 · Choose a test or package':'1 · పరీక్ష లేదా ప్యాకేజీ ఎంచుకోండి','Select a test':'పరీక్ష ఎంచుకోండి','2 · Visit date':'2 · తేదీ','3 · Time in India':'3 · భారత కాలమానం','Reserve slot':'బుక్ చేయండి','Check booking or payment':'బుకింగ్ లేదా చెల్లింపు స్థితి','Private reference':'రహస్య బుకింగ్ నంబర్','Check status':'స్థితి చూడండి','I agree to the lab storing my selection, time, reference and payment status for this visit. I will save my private reference.':'నా పరీక్షల ఎంపిక, సమయం, బుకింగ్ నంబర్, చెల్లింపు స్థితి నిల్వ చేయడానికి అంగీకరిస్తున్నాను. నా బుకింగ్ నంబర్ భద్రపరుస్తాను.','Call to cancel, change a booking, ask about data deletion or arrange home collection. Keep medical details off WhatsApp.':'బుకింగ్ రద్దు, మార్పులు, వివరాల తొలగింపు లేదా ఇంటి వద్ద సేకరణ కోసం ఫోన్ చేయండి. వైద్య వివరాలను వాట్సాప్‌లో పంపవద్దు.'})
+Object.assign(words,{'Prefer to book by phone?':'ఫోన్ ద్వారా బుక్ చేయాలా?','Confirm the test, price and time with reception.':'పరీక్ష, ధర, సమయం కోసం ల్యాబ్‌కు కాల్ చేయండి.','Call to book':'బుకింగ్ కోసం కాల్','Refresh slots':'సమయాలు చూడండి'})
 const nodes=[],walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT)
 while(walk.nextNode()){const n=walk.currentNode;if(Object.hasOwn(words,n.data.trim())) nodes.push([n,n.data.trim()])}
 for(const cat of new Set(directory.items.filter(i=>i.kind==='test').map(i=>i.category)))types.add(new Option(cat,cat))
@@ -21,12 +22,14 @@ function draw(){
 }
 const totalLink=document.createElement('a');totalLink.id='total';totalLink.href='#booking';totalLink.className='btn primary';document.body.append(totalLink)
 document.addEventListener('click',e=>{const k=e.target.dataset.key;if(k){if(selected.has(k))selected.delete(k);else selected.add(k);draw()}})
-$('lang').onclick=()=>{telugu=!telugu;document.documentElement.lang=telugu?'te':'en';$('lang').textContent=t('తెలుగు','English');for(const [n,v] of nodes)n.data=t(v,words[v]);draw()}
+$('lang').onclick=()=>{telugu=!telugu;document.documentElement.lang=telugu?'te':'en';$('lang').textContent=t('తెలుగు','English');for(const [n,v] of nodes)n.data=t(v,words[v]);dateOptions();draw()}
 $('menuToggle').onclick=()=>$('mainNav').classList.toggle('open')
 $('mainNav').onclick=()=>$('mainNav').classList.remove('open')
 $('testSearch').oninput=draw;types.onchange=draw;$('year').textContent=new Date().getFullYear()
 const fmtDay=n=>new Date(n+19800000).toISOString().slice(0,10)
 const fmt=(n,opts)=>new Intl.DateTimeFormat(t('en-IN','te-IN'),{timeZone:'Asia/Kolkata',...opts}).format(n)
+const hasRates=directory.items.some(i=>i.status==='listed')
+let loading=false,unavailable=false
 let times=[],busy=false,online=false
 function syncVisit(items){
  const allowed=items.length>0&&items.length<=20&&items.every(i=>i.status==='listed')
@@ -36,14 +39,33 @@ function syncVisit(items){
   b.type='button';b.className='small-btn';b.dataset.key=i.id;b.textContent=i.name+' ×'
   $('picks').append(b)
  }
- $('availability').textContent=items.length&&!allowed?t('Remove sample items. Select up to 20 listed items.','నమూనా పరీక్షలను తొలగించండి.'):!times.length?t('No times available. Please call.','సమయాలు అందుబాటులో లేవు. ఫోన్ చేయండి.'):''
- $('confirmSlot').disabled=busy||!allowed||!$('time').value
- $('paymode').textContent=online?t('Reserve first, then pay via PhonePe or at the lab.','బుక్ చేసిన తర్వాత PhonePe లేదా ల్యాబ్‌లో చెల్లించండి.'):t('Pay at the lab. Online payment is unavailable.','ల్యాబ్‌లో చెల్లించండి.')
+ const notes=[]
+ if(loading)notes.push(t('Checking dates…','తేదీలు చూస్తున్నాం…'))
+ else if(unavailable)notes.push(t('Could not load dates. Refresh or call to book.','తేదీలు రాలేదు. మళ్లీ ప్రయత్నించండి లేదా కాల్ చేయండి.'))
+ else if(!times.length)notes.push(t('No online slots are open. Call to arrange a visit.','ఆన్‌లైన్ స్లాట్లు లేవు. బుకింగ్ కోసం కాల్ చేయండి.'))
+ else notes.push(t('Choose an available date, then a time (IST).','అందుబాటులో ఉన్న తేదీ, సమయం ఎంచుకోండి.'))
+ if(!hasRates)notes.push(t('Test prices are awaiting confirmation. Please book by phone.','ధరల నిర్ధారణ కోసం ఫోన్ ద్వారా బుక్ చేయండి.'))
+ else if(items.length&&!allowed)notes.push(t('Remove sample items. Select up to 20 listed items.','నమూనా పరీక్షలను తొలగించండి.'))
+ $('availability').textContent=notes.join(' ')
+ $('confirmSlot').disabled=busy||loading||!allowed||!$('time').value||$('time').disabled
+ $('paymode').textContent=!times.length||!hasRates?'':online?t('Reserve first, then pay via PhonePe or at the lab.','బుక్ చేసిన తర్వాత PhonePe లేదా ల్యాబ్‌లో చెల్లించండి.'):t('Pay at the lab. Online payment is unavailable.','ల్యాబ్‌లో చెల్లించండి.')
 }
 const chosenItems=()=>directory.items.filter(i=>selected.has(i.id))
-function hourOptions(){
- $('time').replaceChildren(new Option(t('Choose time','సమయం ఎంచుకోండి'),''),...times.filter(n=>fmtDay(n)===$('date').value).map(n=>new Option(fmt(n,{timeStyle:'short'}),n)))
+function hourOptions(keep=''){
+ const day=times.filter(n=>fmtDay(n)===$('date').value)
+ const placeholder=day.length?t('Choose time','సమయం ఎంచుకోండి'):times.length?t('Choose date first','ముందు తేదీ ఎంచుకోండి'):t('No times available','సమయాలు లేవు')
+ $('time').replaceChildren(new Option(placeholder,''),...day.map(n=>new Option(fmt(n,{timeStyle:'short'}),n)))
+ $('time').disabled=!day.length||loading
+ if(day.includes(Number(keep)))$('time').value=keep
  syncVisit(chosenItems())
+}
+function dateOptions(){
+ const previous=$('date').value,keep=$('time').value
+ const days=new Map(times.map(n=>[fmtDay(n),fmt(n,{dateStyle:'full'})]))
+ $('date').replaceChildren(new Option(times.length?t('Choose date','తేదీ ఎంచుకోండి'):t('No dates available','తేదీలు లేవు'),''),...[...days].map(([k,v])=>new Option(v,k)))
+ $('date').disabled=!days.size||loading
+ if(days.has(previous))$('date').value=previous
+ hourOptions(keep)
 }
 async function slotApi(body){
  const r=await fetch('/api/slots',body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{})
@@ -51,14 +73,19 @@ async function slotApi(body){
  return r.json()
 }
 async function availability(){
+ if(loading)return
+ loading=true;unavailable=false
+ $('reloadSlots').disabled=true
+ $('date').disabled=$('time').disabled=true
+ syncVisit(chosenItems())
  try{
   const out=await slotApi()
+  if(!Array.isArray(out.times))throw Error()
   times=out.times;online=out.online
-  const days=new Map(times.map(n=>[fmtDay(n),fmt(n,{dateStyle:'full'})]))
-  $('date').replaceChildren(new Option(t('Choose date','తేదీ ఎంచుకోండి'),''),...[...days].map(([k,v])=>new Option(v,k)))
-  hourOptions()
- }catch{$('availability').textContent='Online scheduling unavailable. Please call the lab.'}
+ }catch{times=[];online=false;unavailable=true}
+ finally{loading=false;$('reloadSlots').disabled=false;dateOptions()}
 }
+$('reloadSlots').onclick=()=>{if(!hasRates)location.reload();else availability()}
 function showTicket(r){
  const box=$('ticket')
  $('reserve').hidden=true;box.hidden=false;$('ref').value=r.receipt
@@ -107,7 +134,7 @@ $('check').onsubmit=async e=>{
 }
 $('pick').onchange=e=>{if(e.target.value)selected.add(e.target.value);e.target.value='';draw()}
 for(const i of directory.items.filter(i=>i.status==='listed'))$('pick').add(new Option(i.name+' · '+money(i.price),i.id))
-$('date').onchange=hourOptions;$('time').onchange=()=>syncVisit(chosenItems())
+$('date').onchange=()=>hourOptions();$('time').onchange=()=>syncVisit(chosenItems())
 new IntersectionObserver(([e])=>{$('total').style.visibility=e.isIntersecting?'hidden':'visible'}).observe($('booking'))
-if(!$('pick').options[1])$('pick').options[0].textContent='No confirmed prices yet · Call the lab'
+if(!hasRates){$('pick').disabled=true;$('pick').options[0].textContent='Call to book'}
 draw();availability()

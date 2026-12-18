@@ -22,3 +22,12 @@ body{overflow-wrap:anywhere}.brand small{text-transform:uppercase}nav{align-item
 .qr-off{padding:18px;border:2px dashed #94bdbb;border-radius:14px;background:#fff;margin:14px 0;color:#285161}
 .qr-off strong{display:block;color:#573493;font-size:19px}
 .visit select,.visit input:not([type=checkbox]){width:100%;display:block;margin-top:7px}
+
+.callBooking,.slotNotice{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.callBooking{padding:18px;border-radius:16px;background:var(--mint);margin:16px 0}
+.callBooking strong{font-size:18px;color:var(--navy)}
+.callBooking .btn{flex-wrap:wrap;text-align:center;min-height:48px}
+.slotNotice p{flex:1 1 230px;margin:0;color:var(--navy)}
+.slotNotice{margin:18px 0 6px}
+.visit select:disabled{opacity:1;background:#f1f5f6;color:#526673}
+@media(max-width:580px){.callBooking .btn{width:100%;padding:12px 4px;font-size:15px}.callBooking{padding:14px}}
