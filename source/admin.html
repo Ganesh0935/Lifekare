@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Manage Lifekare</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>%%css%%</style></head>
+<body class="admin"><div id="notice" role="status"></div>
+<main class="panel"><div class="bar"><span class="eyebrow">LAB ADMINISTRATION</span><a href="/" target="_blank" rel="noopener">View website ↗</a><form method="post" action="/logout"><button class="small-btn">Sign out</button></form></div>
+<h1>Manage your lab</h1><p>Changes apply to this site when you save. Use only public business details. Keep patient information out of this editor.</p>
+<div class="bar"><a href="#contact">Contact & hours</a><a href="#catalog">Tests & packages</a><a href="/index-export" download="index.html">Download public page ↓</a></div>
+</main>
+<section class="panel" id="contact"><details open><summary>Contact & hours</summary><form id="details"><div class="form-grid" id="fields"></div><button class="btn primary">Save details</button></form></details></section>
+<section class="panel" id="catalog">
+<div class="bar"><h2>Tests & packages</h2><div><button class="btn primary" id="new">+ Add test</button> <button class="btn light" id="bundle">+ Add package</button></div></div>
+<form hidden id="editor"><h3 id="title"></h3><div class="form-grid">
+<label>Name<input name="name" maxlength="100" required></label><label>Price in ₹<input name="price" type="number" min="0" max="1000000" step="1" required></label>
+<label>Category<input name="category" maxlength="60" list="categories" required></label><datalist id="categories"></datalist>
+<label>Visibility<select name="status"><option value="hidden">Hidden</option><option value="sample">Sample price</option><option value="listed">Listed at confirmed price</option></select></label>
+<label class="full-width">Description, preparation or included tests<textarea name="desc" maxlength="550" rows="3" required></textarea></label></div>
+<button class="btn primary">Save item</button> <button class="btn light" type="button" id="cancel">Cancel</button></form>
+<p>Choose Hidden to remove an item from the public page. Confirm the original sample prices before listing them.</p>
+<input id="query" type="search" placeholder="Find a test, package or category" aria-label="Search catalogue"><div id="list"></div>
+</section><section class="panel"><h2>Where your updates appear</h2><p>Visitors see saved changes on this site when they refresh. Download public page creates an optional standalone snapshot. An exported copy does not update automatically.</p></section>
+<script>
+const $=k=>document.getElementById(k), fields={name:'Lab name',subtitle:'Subtitle',phone:'Phone · 10 digits',whatsapp:'WhatsApp · 10 digits',email:'Email',hours:'Opening hours',town:'Town and state',address:'Full address for Google Maps'}
+let data,version,editing
+function notice(s){$('notice').textContent=s}
+for(const [k,label] of Object.entries(fields)){
+ const l=document.createElement('label'),a=document.createElement(k==='address'?'textarea':'input')
+ l.textContent=label;a.name=k;a.required=true;a.maxLength=k==='address'?450:120
+ if(['phone','whatsapp'].includes(k)){a.type='tel';a.pattern='[0-9]{10}';a.maxLength=10}
+ if(k==='email')a.type='email'
+ if(k==='address')l.className='full-width'
+ l.append(a);$('fields').append(l)
+}
+function draw(){
+ const q=$('query').value.trim().toLowerCase()
+ $('categories').replaceChildren(...[...new Set(data.items.map(i=>i.category))].map(v=>new Option(v,v)))
+ $('list').replaceChildren()
+ for(const item of data.items.filter(i=>(i.name+' '+i.category).toLowerCase().includes(q))){
+ const row=document.createElement('div'),info=document.createElement('div'),tag=document.createElement('small'),button=document.createElement('button')
+ row.className='bar row';info.textContent=item.name+' · ₹'+item.price
+ tag.textContent=item.category+' · '+item.status;info.append(tag)
+ button.className='small-btn';button.textContent='Edit';button.onclick=()=>openItem(item)
+ row.append(info,button);$('list').append(row)
+ }
+ if(!$('list').children.length)$('list').textContent='No matching items.'
+}
+function openItem(item){
+ editing=item;const f=$('editor');f.hidden=false
+ $('title').textContent=(data.items.some(i=>i.id===item.id)?'Edit ':'Add ')+item.kind
+ for(const k of ['name','price','category','desc','status'])f.elements.namedItem(k).value=item[k]??''
+ f.scrollIntoView();f.elements.namedItem('name').focus({preventScroll:true})
+}
+async function save(payload){
+ notice('Saving…')
+ try{
+ const res=await fetch('/api/directory',{method:'POST',headers:{'Content-Type':'application/json','X-Lab-Editor':'save'},body:JSON.stringify({version,...payload})})
+ if(res.status===401)throw Error('Session expired. Reload and sign in again.');if(!res.ok)throw Error(await res.text())
+ const out=await res.json();version=out.version;data=out.data;draw()
+ notice('Saved. Open View website to check the changes.')
+ return true
+ }catch(e){notice('Could not save. '+e.message);return false}
+}
+$('details').onsubmit=e=>{e.preventDefault();save({details:Object.fromEntries(new FormData(e.target))})}
+$('editor').onsubmit=async e=>{e.preventDefault();const item={...editing,...Object.fromEntries(new FormData(e.target))};item.price=Number(item.price);if(await save({item})){$('editor').hidden=true;$('query').value='';draw()}}
+$('cancel').onclick=()=>$('editor').hidden=true
+$('query').oninput=()=>{if(data)draw()}
+fetch('/api/directory').then(r=>r.json()).then(out=>{
+ data=out.data;version=out.version
+ for(const k in fields)$('details').elements.namedItem(k).value=data[k]
+ $('new').onclick=()=>openItem({kind:'test',id:crypto.randomUUID(),status:'hidden'})
+ $('bundle').onclick=()=>openItem({kind:'package',category:'Package',id:crypto.randomUUID(),status:'hidden'})
+ draw()
+}).catch(()=>notice('Unable to load directory. Reload before editing.'))
+</script></body></html>

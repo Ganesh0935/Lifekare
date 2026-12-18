@@ -1,0 +1,183 @@
+{
+  "name": "Lifekare",
+  "subtitle": "Diagnostic Lab",
+  "phone": "9701096777",
+  "whatsapp": "9701096777",
+  "email": "gradetastic@gmail.com",
+  "address": "Kapula Gudi Street, Chagallu, Chagallu Mandal, East Godavari District, Andhra Pradesh \u2013 534342, India",
+  "town": "Chagallu, Andhra Pradesh",
+  "hours": "6:30 AM \u2013 9:30 PM",
+  "items": [
+    {
+      "id": "cbc",
+      "name": "Complete Blood Count (CBC)",
+      "price": 350,
+      "category": "Blood",
+      "desc": "Common blood cell assessment.",
+      "kind": "test",
+      "status": "sample"
+    },
+    {
+      "id": "hb",
+      "name": "Hemoglobin (Hb)",
+      "price": 150,
+      "category": "Blood",
+      "desc": "Hemoglobin measurement.",
+      "kind": "test",
+      "status": "sample"
+    },
+    {
+      "id": "fbs",
+      "name": "Blood Sugar (Fasting)",
+      "price": 100,
+      "category": "Diabetes",
+      "desc": "Fasting blood glucose.",
+      "kind": "test",
+      "status": "sample"
+    },
+    {
+      "id": "ppbs",
+      "name": "Blood Sugar (PP)",
+      "price": 120,
+      "category": "Diabetes",
+      "desc": "Post-meal blood glucose.",
+      "kind": "test",
+      "status": "sample"
+    },
+    {
+      "id": "hba1c",
+      "name": "HbA1c",
+      "price": 450,
+      "category": "Diabetes",
+      "desc": "Average blood glucose marker.",
+      "kind": "test",
+      "status": "sample"
+    },
+    {
+      "id": "lipid",
+      "name": "Lipid Profile",
+      "price": 650,
+      "category": "Blood",
+      "desc": "Cholesterol and triglyceride profile.",
+      "kind": "test",
+      "status": "sample"
+    },
+    {
+      "id": "lft",
+      "name": "Liver Function Test (LFT)",
+      "price": 700,
+      "category": "Liver",
+      "desc": "Liver-related blood markers.",
+      "kind": "test",
+      "status": "sample"
+    },
+    {
+      "id": "kft",
+      "name": "Kidney Function Test (KFT)",
+      "price": 650,
+      "category": "Kidney",
+      "desc": "Kidney-related blood markers.",
+      "kind": "test",
+      "status": "sample"
+    },
+    {
+      "id": "thyroid",
+      "name": "Thyroid Profile (T3, T4, TSH)",
+      "price": 500,
+      "category": "Thyroid",
+      "desc": "Thyroid hormone profile.",
+      "kind": "test",
+      "status": "sample"
+    },
+    {
+      "id": "vitd",
+      "name": "Vitamin D",
+      "price": 1000,
+      "category": "Vitamin",
+      "desc": "Vitamin D level.",
+      "kind": "test",
+      "status": "sample"
+    },
+    {
+      "id": "b12",
+      "name": "Vitamin B12",
+      "price": 750,
+      "category": "Vitamin",
+      "desc": "Vitamin B12 level.",
+      "kind": "test",
+      "status": "sample"
+    },
+    {
+      "id": "urine",
+      "name": "Urine Routine",
+      "price": 150,
+      "category": "Urine",
+      "desc": "Routine urine examination.",
+      "kind": "test",
+      "status": "sample"
+    },
+    {
+      "id": "esr",
+      "name": "ESR",
+      "price": 150,
+      "category": "Blood",
+      "desc": "Erythrocyte sedimentation rate.",
+      "kind": "test",
+      "status": "sample"
+    },
+    {
+      "id": "crp",
+      "name": "CRP",
+      "price": 450,
+      "category": "Blood",
+      "desc": "C-reactive protein test.",
+      "kind": "test",
+      "status": "sample"
+    },
+    {
+      "id": "uric",
+      "name": "Uric Acid",
+      "price": 200,
+      "category": "Kidney",
+      "desc": "Uric acid measurement.",
+      "kind": "test",
+      "status": "sample"
+    },
+    {
+      "id": "p15",
+      "name": "Basic Health Checkup",
+      "price": 999,
+      "category": "Package",
+      "desc": "CBC, blood sugar, urine routine, ESR",
+      "kind": "package",
+      "status": "sample"
+    },
+    {
+      "id": "p16",
+      "name": "Complete Health Checkup",
+      "price": 2499,
+      "category": "Package",
+      "desc": "CBC, glucose, lipid, LFT, KFT, thyroid and urine",
+      "kind": "package",
+      "status": "sample"
+    },
+    {
+      "id": "p17",
+      "name": "Diabetes Checkup",
+      "price": 899,
+      "category": "Package",
+      "desc": "Fasting sugar, PP sugar and HbA1c",
+      "kind": "package",
+      "status": "sample"
+    },
+    {
+      "id": "p18",
+      "name": "Thyroid Checkup",
+      "price": 599,
+      "category": "Package",
+      "desc": "T3, T4 and TSH",
+      "kind": "package",
+      "status": "sample"
+    }
+  ]
+}
