@@ -106,3 +106,14 @@ body:has(dialog[open]){overflow:hidden}
 [data-theme=dark] :is(#requestError,#visitError,.panel [role=alert]){color:#ffb7a8}
 [data-theme=dark] #openChat{color:white}
 [data-theme=dark] .visit dialog::backdrop{background:#020a12b8}
+
+/* One replaceable image shared by the navigation and footer. */
+.lab-logo{display:block;object-fit:contain;object-position:center;background:#fff;border-radius:10px;max-width:100%;height:auto}
+.site-header .brand{width:clamp(190px,21vw,250px);flex-shrink:1}
+.site-header .lab-logo{max-height:58px}
+.footer-brand{width:min(270px,100%);margin-inline:auto}
+.footer-brand .lab-logo{max-height:76px}
+@media(max-width:620px){
+ .site-header .brand{flex:1 1 auto;max-width:210px}
+ .site-header .lab-logo{max-height:50px;border-radius:6px}
+}

@@ -1,6 +1,11 @@
 import fs from 'node:fs'
 const read=f=>fs.readFileSync('source/'+f,'utf8')
 const entries={initial:JSON.parse(read('data.json')),css:read('styles.css'),client:read('client.js'),editor:read('admin.html'),template:read('page.html')}
+// The Worker and exported page both use the same locally bundled logo.
+const logo=fs.readFileSync('source/logo.png')
+if(logo.subarray(0,8).toString('hex')!=='89504e470d0a1a0a'||logo.length>300000)
+ throw Error('Use a valid PNG of 300 KB or less for source/logo.png')
+entries.template=entries.template.replaceAll('%%brandImage%%','data:image/png;base64,'+logo.toString('base64'))
 const file='source/phonepe.png'
 if(fs.existsSync(file)){
  const buf=fs.readFileSync(file)

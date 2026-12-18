@@ -11,14 +11,14 @@
 <body>
 <header class="site-header">
   <a class="brand" href="#home" aria-label="%%name%% home">
-    <span class="brand-mark">L+</span><span><strong>%%name%%</strong><small>%%subtitle%%</small></span>
+    <img class="lab-logo" src="%%brandImage%%" alt="%%name%%" decoding="sync">
   </a>
   <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
   <nav id="mainNav">
     <a href="#home">Home</a><a href="#tests">Tests & Prices</a><a href="#packages">Packages</a>
     <a href="#booking">Book Test</a><button id="lang">తెలుగు</button>%%manage%%<a href="#contact">Contact</a>
   </nav>
-  <a class="header-call" href="tel:+91%%phone%%">Call: %%phone%%</a>
+  <a class="header-call" aria-label="Call %%phone%%" href="tel:+91%%phone%%">Call: %%phone%%</a>
 </header>
 
 <main>
@@ -117,7 +117,7 @@
 </section>
 </main>
 
-<footer><a class="brand footer-brand" href="#home"><span class="brand-mark">L+</span><span><strong>%%name%%</strong><small>%%subtitle%%</small></span></a><p>%%address%%</p><p>© <span id="year"></span> %%name%% %%subtitle%%. All rights reserved.</p><small>Website information is not medical advice. Confirm test details and prices with the laboratory.</small></footer>
+<footer><a class="brand footer-brand" href="#home"><img class="lab-logo" src="%%brandImage%%" alt="%%name%%" decoding="sync"></a><p>%%address%%</p><p>© <span id="year"></span> %%name%% %%subtitle%%. All rights reserved.</p><small>Website information is not medical advice. Confirm test details and prices with the laboratory.</small></footer>
 
 <div class="toast" id="toast" role="status"></div>
 <script>const directory=%%data%%;
