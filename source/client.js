@@ -7,7 +7,8 @@ const t=(a,b)=>telugu?b:a
 const words={'Home':'హోమ్','Tests & Prices':'పరీక్షలు, ధరలు','Packages':'ప్యాకేజీలు','Book Test':'బుకింగ్','Contact':'సంప్రదించండి','Plan a visit':'సందర్శన','Explore Tests':'పరీక్షలు చూడండి','Popular tests & prices':'పరీక్షలు, ధరలు','Checkup packages':'ఆరోగ్య ప్యాకేజీలు','Book by phone':'ఫోన్ ద్వారా బుక్ చేయండి','All categories':'అన్ని రకాలు','Working hours':'పని సమయాలు','Call us':'ఫోన్ చేయండి','Address':'చిరునామా','Choose tests':'పరీక్షలు ఎంచుకోండి','Find directions →':'దారి చూపండి →','Accurate testing.':'ఖచ్చితమైన పరీక్షలు.','Trusted results.':'నమ్మకమైన ఫలితాలు.','Visit our lab':'మా ల్యాబ్','Home collection':'ఇంటి వద్ద సేకరణ','Request a home visit':'ఇంటికి రావాలని కోరండి','Prices marked sample are estimates. Confirm rates and preparation before visiting.':'నమూనా ధరలు అంచనాలు మాత్రమే. ధరలు, సూచనల కోసం ముందుగా ఫోన్ చేయండి.','Book diagnostic tests at our laboratory or request convenient home sample collection in our service area.':'ల్యాబ్‌లో పరీక్షలు లేదా ఇంటి వద్ద నమూనా సేకరణ కోసం ఫోన్ చేయండి.','Call for a lab visit, home collection or report pickup. The lab confirms your time by phone. Do not send personal health information by email or WhatsApp.':'ల్యాబ్ సందర్శన, ఇంటి వద్ద నమూనా సేకరణ, రిపోర్టుల కోసం ఫోన్ చేయండి. వైద్య వివరాలు వాట్సాప్ లేదా ఈమెయిల్‌లో పంపవద్దు.'}
 Object.assign(words,{'Book a test slot':'పరీక్షకు సమయం బుక్ చేయండి','1 · Choose a test or package':'1 · పరీక్ష లేదా ప్యాకేజీ ఎంచుకోండి','Select a test':'పరీక్ష ఎంచుకోండి','2 · Visit date':'2 · తేదీ','3 · Time in India':'3 · భారత కాలమానం','Reserve slot':'బుక్ చేయండి','Check booking or payment':'బుకింగ్ లేదా చెల్లింపు స్థితి','Private reference':'రహస్య బుకింగ్ నంబర్','Check status':'స్థితి చూడండి','I agree to the lab storing my selection, time, reference and payment status for this visit. I will save my private reference.':'నా పరీక్షల ఎంపిక, సమయం, బుకింగ్ నంబర్, చెల్లింపు స్థితి నిల్వ చేయడానికి అంగీకరిస్తున్నాను. నా బుకింగ్ నంబర్ భద్రపరుస్తాను.','Call to cancel, change a booking, ask about data deletion or arrange home collection. Keep medical details off WhatsApp.':'బుకింగ్ రద్దు, మార్పులు, వివరాల తొలగింపు లేదా ఇంటి వద్ద సేకరణ కోసం ఫోన్ చేయండి. వైద్య వివరాలను వాట్సాప్‌లో పంపవద్దు.'})
 Object.assign(words,{'Prefer to book by phone?':'ఫోన్ ద్వారా బుక్ చేయాలా?','Confirm the test, price and time with reception.':'పరీక్ష, ధర, సమయం కోసం ల్యాబ్‌కు కాల్ చేయండి.','Call to book':'బుకింగ్ కోసం కాల్','Refresh slots':'సమయాలు చూడండి'})
-Object.assign(words,{'Choose a visit date':'తేదీ ఎంచుకోండి','Request only means the lab must confirm your time.':'అభ్యర్థన సమయాన్ని ల్యాబ్ నిర్ధారించాలి.','Request a booking on WhatsApp':'వాట్సాప్ ద్వారా బుకింగ్ అభ్యర్థన','Preferred time (IST)':'కావలసిన సమయం (IST)','Visit type':'సందర్శన రకం','Patient name':'రోగి పేరు','Mobile number':'ఫోన్ నంబర్','Address (required for home collection)':'చిరునామా (ఇంటి వద్ద సేకరణకు అవసరం)','Review WhatsApp request':'అభ్యర్థన చూడండి','Review your request':'అభ్యర్థన చూడండి','1 · Copy request':'1 · కాపీ చేయండి','Lab visit':'ల్యాబ్ సందర్శన','Choose tests and a date above. Reception will confirm the time and price. This request does not reserve a slot.':'పరీక్షలు, తేదీ ఎంచుకోండి. ల్యాబ్ సమయం, ధర నిర్ధారించిన తరువాతే బుకింగ్ పూర్తవుతుంది.'})
+Object.assign(words,{'Choose a visit date':'తేదీ ఎంచుకోండి','Request only means the lab must confirm your time.':'అభ్యర్థన సమయాన్ని ల్యాబ్ నిర్ధారించాలి.','Request a booking on WhatsApp':'వాట్సాప్ ద్వారా బుకింగ్ అభ్యర్థన','Preferred time (IST)':'కావలసిన సమయం (IST)','Visit type':'సందర్శన రకం','Patient name':'రోగి పేరు','Mobile number':'ఫోన్ నంబర్','Address (required for home collection)':'చిరునామా (ఇంటి వద్ద సేకరణకు అవసరం)','Review WhatsApp request':'అభ్యర్థన చూడండి','Review your request':'అభ్యర్థన చూడండి','Lab visit':'ల్యాబ్ సందర్శన','Choose tests and a date above. Reception will confirm the time and price. This request does not reserve a slot.':'పరీక్షలు, తేదీ ఎంచుకోండి. ల్యాబ్ సమయం, ధర నిర్ధారించిన తరువాతే బుకింగ్ పూర్తవుతుంది.'})
+Object.assign(words,{'Open WhatsApp':'వాట్సాప్ తెరవండి',"Opening WhatsApp shares the details above with WhatsApp in a link that may appear in browser history, even before you tap Send. Only continue with the patient's permission. You can call instead.":'వాట్సాప్ తెరిస్తే పంపే ముందు కూడా పై వివరాలు లింక్ ద్వారా వాట్సాప్‌కు చేరతాయి. ఆ లింక్ బ్రౌజర్ చరిత్రలో ఉండవచ్చు. రోగి అనుమతితోనే కొనసాగండి. ఫోన్ కూడా చేయవచ్చు.','Check the recipient and tap Send in WhatsApp. The lab will confirm your booking.':'వాట్సాప్‌లో నంబర్ తనిఖీ చేసి పంపండి. ల్యాబ్ బుకింగ్ నిర్ధారిస్తుంది.'})
 const nodes=[],walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT)
 while(walk.nextNode()){const n=walk.currentNode;if(Object.hasOwn(words,n.data.trim())) nodes.push([n,n.data.trim()])}
 for(const cat of new Set(directory.items.filter(i=>i.kind==='test').map(i=>i.category)))types.add(new Option(cat,cat))
@@ -124,17 +125,15 @@ $('enquiry').onsubmit=e=>{
  'Preferred date: '+date.split('-').reverse().join('-'),'Preferred time: '+time+' IST',
  'Estimated total: '+money(items.reduce((sum,i)=>sum+i.price,0)),
  'Please confirm availability, price and preparation instructions.'].filter(Boolean).join('\n')
- $('draft').value=message;$('copied').textContent=''
+ $('draft').value=message
  $('preview').showModal()
 }
-$('copyRequest').onclick=async()=>{
- try{
-  await navigator.clipboard.writeText($('draft').value)
-  $('copied').textContent=t('Copied. Open WhatsApp, paste and send.','కాపీ అయింది. వాట్సాప్‌లో పేస్ట్ చేసి పంపండి.')
- }catch{
-  $('draft').focus();$('draft').select()
-  $('copied').textContent=t('Copy the selected text manually.','ఎంచుకున్న సందేశాన్ని కాపీ చేయండి.')
- }
+$('openChat').onclick=()=>{
+ const number=$('openChat').dataset.number
+ const message=$('draft').value
+ if(!/^91[0-9]{10}$/.test(number)||!message)return
+ const target='https://wa.me/'+number+'?text='+encodeURIComponent(message)
+ window.open(target,'_blank','noopener,noreferrer')
 }
 $('preview').onclose=()=>{$('draft').value=''}
 async function slotApi(body){

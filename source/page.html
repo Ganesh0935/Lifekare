@@ -95,10 +95,9 @@
 <dialog id="preview" aria-labelledby="previewTitle">
 <div class="calhead"><h3 id="previewTitle">Review your request</h3><button id="editRequest" aria-label="Close">×</button></div>
 <textarea id="draft" rows="10" readonly aria-label="Message"></textarea>
-<p>Only share details you have permission to send. Copy the message, open the lab chat, paste and tap Send. Clear the clipboard afterwards. Never send reports, passwords or OTPs.</p>
-<button class="btn primary" id="copyRequest">1 · Copy request</button>
-<a class="btn primary" id="openChat" target="_blank" rel="noopener noreferrer" href="https://wa.me/91%%whatsapp%%">2 · WhatsApp %%whatsapp%% ↗</a>
-<p role="status" id="copied"></p>
+<p id="shareNote">Opening WhatsApp shares the details above with WhatsApp in a link that may appear in browser history, even before you tap Send. Only continue with the patient's permission. You can call instead.</p>
+<button class="btn primary" id="openChat" type="button" data-number="91%%whatsapp%%" aria-describedby="shareNote"><span>Open WhatsApp</span> · %%whatsapp%% ↗</button>
+<p>Check the recipient and tap Send in WhatsApp. The lab will confirm your booking.</p>
 <a href="tel:+91%%phone%%" class="small-btn">Call %%phone%%</a>
 </dialog>
 <div id="ticket" role="status" hidden></div>
