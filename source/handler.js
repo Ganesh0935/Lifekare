@@ -1,8 +1,46 @@
 const esc=v=>String(v).replace(/[&<>"']/g,ch=>'&#'+ch.charCodeAt(0)+';')
 const pageHeaders={'Content-Type':'text/html; charset=utf-8','Cache-Control':'private, no-store','Referrer-Policy':'same-origin','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'self'; img-src 'self' data:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"}
+// Set the theme before first paint. Only the colour preference is persisted.
+const themeScript=`<script>
+(()=>{
+ const root=document.documentElement,key='lifekare-theme'
+ const system=window.matchMedia('(prefers-color-scheme: dark)')
+ let choice,button
+ try{choice=localStorage.getItem(key)}catch{}
+ function apply(){
+  const dark=choice==='dark'||(choice!=='light'&&system.matches)
+  root.dataset.theme=dark?'dark':'light'
+  const meta=document.querySelector('meta[name="theme-color"]')
+  if(meta)meta.content=dark?'#102634':'#087f8c'
+  if(!button)return
+  const te=root.lang==='te'
+  button.title=dark?(te?'లైట్ మోడ్':'Switch to light mode'):(te?'డార్క్ మోడ్':'Switch to dark mode')
+  button.setAttribute('aria-label',button.title)
+ }
+ apply()
+ system.addEventListener?.('change',apply)
+ window.addEventListener('storage',e=>{if(e.key===key){choice=e.newValue;apply()}})
+ document.addEventListener('DOMContentLoaded',()=>{
+  const header=document.querySelector('.site-header'),bar=document.querySelector('.panel .bar')
+  const parent=header||bar||document.querySelector('.panel')
+  if(!parent)return
+  button=document.createElement('button')
+  button.type='button';button.id='themeSwitch'
+  button.innerHTML='<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path class="moon" d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg>'
+  button.onclick=()=>{
+   choice=root.dataset.theme==='dark'?'light':'dark'
+   apply()
+   try{localStorage.setItem(key,choice)}catch{}
+  }
+  parent.insertBefore(button,header?header.querySelector('.header-call'):bar?bar.querySelector('form'):parent.firstChild)
+  apply()
+  new MutationObserver(apply).observe(root,{attributes:true,attributeFilter:['lang']})
+ })
+})()
+</script>`
 function render(data,admin){
  const published={...data,items:data.items.filter(i=>i.status!=='hidden')}
- return template.replace(/%%(\w+)%%/g,(_,k)=>{
+ return template.replace('<style>',themeScript+'<style>').replace(/%%(\w+)%%/g,(_,k)=>{
  if(k==='css')return css
  if(k==='client')return client
  if(k==='manage')return admin?'<a href="/admin">Admin</a>':''
@@ -32,7 +70,7 @@ function change(data,body){
 async function digest(value){
  return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value))),b=>b.toString(16).padStart(2,'0')).join('')
 }
-const loginPage=`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lab administrator</title><style>${css}.panel{max-width:480px;margin-top:12vh}</style><main class="panel"><a href="/">← Visitor website</a><h1>Lab administrator</h1><form action="/login" method="post"><label>Admin password<input type="password" name="password" autocomplete="current-password" required maxlength="256"></label><button class="btn primary">Sign in</button></form><p role="alert">%%message%%</p></main></html>`
+const loginPage=`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lab administrator</title>${themeScript}<style>${css}.panel{max-width:480px;margin-top:12vh}</style><main class="panel"><a href="/">← Visitor website</a><h1>Lab administrator</h1><form action="/login" method="post"><label>Admin password<input type="password" name="password" autocomplete="current-password" required maxlength="256"></label><button class="btn primary">Sign in</button></form><p role="alert">%%message%%</p></main></html>`
 export default {async fetch(req,env){
  const url=new URL(req.url),path=url.pathname,db=env.DB
  const fail=(s,status=400)=>new Response(s,{status,headers:{'Cache-Control':'no-store','Content-Type':'text/plain;charset=utf-8'}})
@@ -79,7 +117,7 @@ export default {async fetch(req,env){
  }
  if(!token||!await query('SELECT 1 AS ok FROM sessions WHERE token=? AND expires>?',token,now).first())return path==='/admin'?login():fail('Sign in again.',401)
  if(path==='/api/visits')return await appointments({query,path,url,req,now,env,fail})
- if(path==='/admin')return html(editor.replace('%%css%%',()=>css))
+ if(path==='/admin')return html(editor.replace('<style>',themeScript+'<style>').replace('%%css%%',()=>css))
  const saved=await query('SELECT version,content FROM directory WHERE id=1').first()
  const data=saved?JSON.parse(saved.content):structuredClone(initial)
  const version=saved?.version||0
