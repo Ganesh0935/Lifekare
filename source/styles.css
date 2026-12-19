@@ -110,10 +110,10 @@ body:has(dialog[open]){overflow:hidden}
 /* One replaceable image shared by the navigation and footer. */
 .lab-logo{display:block;object-fit:contain;object-position:center;background:#fff;border-radius:10px;max-width:100%;height:auto}
 .site-header .brand{width:clamp(190px,21vw,250px);flex-shrink:1}
-.site-header .lab-logo{max-height:58px}
+.site-header .lab-logo{max-height:70px}
 .footer-brand{width:min(270px,100%);margin-inline:auto}
-.footer-brand .lab-logo{max-height:76px}
+.footer-brand .lab-logo{max-height:105px}
 @media(max-width:620px){
  .site-header .brand{flex:1 1 auto;max-width:210px}
- .site-header .lab-logo{max-height:50px;border-radius:6px}
+ .site-header .lab-logo{max-height:60px;border-radius:6px}
 }
